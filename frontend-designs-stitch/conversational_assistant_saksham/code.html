@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saksham - AI Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001b3c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#00497e",
+                        "error-red": "#E53E3E",
+                        "tertiary-fixed-dim": "#83d8a6",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1a365d",
+                        "on-tertiary-container": "#5caf81",
+                        "on-tertiary-fixed": "#002111",
+                        "surface-container-low": "#eff4ff",
+                        "on-background": "#0d1c2e",
+                        "secondary-container": "#66affe",
+                        "on-surface-variant": "#43474e",
+                        "secondary-fixed-dim": "#9fcaff",
+                        "inverse-primary": "#adc7f7",
+                        "surface-variant": "#d4e4fc",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#0d1c2e",
+                        "on-secondary-fixed": "#001d37",
+                        "primary-fixed": "#d6e3ff",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container": "#e5eeff",
+                        "warning-amber": "#D69E2E",
+                        "outline": "#74777f",
+                        "surface-container-highest": "#d4e4fc",
+                        "surface-container-high": "#dce9ff",
+                        "success-light": "#F0FFF4",
+                        "tertiary": "#002715",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#223144",
+                        "tertiary-container": "#003f25",
+                        "surface-tint": "#455f88",
+                        "surface": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "secondary": "#0061a5",
+                        "error-container": "#ffdad6",
+                        "navy-deep": "#102A43",
+                        "primary": "#002045",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "tertiary-fixed": "#9ff5c1",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#adc7f7",
+                        "error": "#ba1a1a",
+                        "surface-bg": "#F7FAFC",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005231",
+                        "surface-dim": "#ccdbf4",
+                        "on-secondary-container": "#004172",
+                        "secondary-fixed": "#d2e4ff",
+                        "on-primary-container": "#86a0cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "touch-target-min": "48px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Public Sans"],
+                        "label-caps": ["Public Sans"],
+                        "body-sm": ["Public Sans"],
+                        "interactive-lg": ["Public Sans"],
+                        "headline-sm": ["Public Sans"],
+                        "headline-lg": ["Public Sans"],
+                        "body-md": ["Public Sans"],
+                        "headline-md": ["Public Sans"],
+                        "body-lg": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "interactive-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .pulse-animation {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(102, 175, 254, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(102, 175, 254, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(102, 175, 254, 0); }
+        }
+
+        /* Ambient subtle gradient background */
+        body {
+            background: linear-gradient(135deg, #f8f9ff 0%, #eff4ff 100%);
+            min-height: 100vh;
+        }
+        
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-background antialiased flex flex-col pt-touch-target-min pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface fixed top-0 w-full z-50 border-b border-outline-variant">
+<div class="flex items-center justify-between px-margin-mobile h-touch-target-min w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<button aria-label="Open Menu" class="md:hidden cursor-pointer active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<div class="flex items-center cursor-pointer active:scale-95 duration-150">
+<!-- Leading Avatar -->
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold mr-3 overflow-hidden">
+<img alt="User Profile" class="object-cover w-full h-full" data-alt="A small, professional avatar image of a generic user profile, set against a clean white background. Modern, corporate aesthetic with a slight blue tint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADFwz1USyVKbLrxxwpZVuhKQVLFltglQzcSOiQQQ0wup6sRyxnsUHU6-S7Y9yoD1MByqB03uR2gGGr_nE5RvrrUZjENcqJJ19AfwE3rbJIev3-zn5bK0aqsIj19tSiyqVUqWPr7Ki3ad8aa9yB9OmIr3lUh4M0xIoSqR-DD4ZD6qUzsRy9UYno7luuoh6-w5onpBe3Nmi-UE857yhFrXJ7P2LGqXWShbQKUl41BLkJd_aQRlW2ZG7f"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary">Saksham</span>
+</div>
+</div>
+<!-- Desktop Nav (Hidden on mobile) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md" href="#">My Filings</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md" href="#">Assistant</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md" href="#">Documents</a>
+</nav>
+<button aria-label="Notifications" class="cursor-pointer active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-3xl mx-auto px-margin-mobile pt-8 md:pt-12 flex flex-col h-full">
+<!-- Welcome Message / Branding -->
+<div class="text-center mb-8 animate-fade-in">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container text-secondary-container mb-4 shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined fill text-3xl" data-icon="smart_toy">smart_toy</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">How can I help you today?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">I am Saksham, your government service guide.</p>
+</div>
+<!-- Chat Container -->
+<div class="flex-grow flex flex-col bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden mb-6">
+<!-- Messages Area -->
+<div class="flex-grow p-4 md:p-6 overflow-y-auto no-scrollbar flex flex-col gap-6">
+<!-- AI Message -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined fill text-sm" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface p-4 rounded-2xl rounded-tl-none border border-outline-variant text-on-background font-body-md text-body-md">
+<p>Hello! I noticed you recently downloaded the Income Certificate form. Would you like assistance filling it out, or are you looking for something else?</p>
+</div>
+</div>
+<!-- Suggested Actions (Bento-style Grid) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-12 max-w-[90%]">
+<button class="flex items-center gap-3 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-secondary hover:bg-surface-container-low transition-all text-left group cursor-pointer active:scale-95 duration-150">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<p class="font-interactive-lg text-body-md font-semibold text-primary">Apply for Income Certificate</p>
+<p class="font-body-sm text-label-caps text-on-surface-variant">Guided process</p>
+</div>
+</button>
+<button class="flex items-center gap-3 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-secondary hover:bg-surface-container-low transition-all text-left group cursor-pointer active:scale-95 duration-150">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<p class="font-interactive-lg text-body-md font-semibold text-primary">Track Scholarship</p>
+<p class="font-body-sm text-label-caps text-on-surface-variant">Check status</p>
+</div>
+</button>
+<button class="flex items-center gap-3 p-3 bg-surface-container-lowest border border-outline-variant rounded-lg hover:border-secondary hover:bg-surface-container-low transition-all text-left group sm:col-span-2 cursor-pointer active:scale-95 duration-150">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<div>
+<p class="font-interactive-lg text-body-md font-semibold text-primary">Upload Documents</p>
+<p class="font-body-sm text-label-caps text-on-surface-variant">Secure vault</p>
+</div>
+</button>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-lowest">
+<div class="relative flex items-center bg-surface rounded-full border border-outline-variant focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary-container transition-all">
+<button aria-label="Attach file" class="p-3 text-on-surface-variant hover:text-primary transition-colors ml-1 rounded-full cursor-pointer active:scale-90">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<input class="flex-grow bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-background placeholder-outline py-3 px-2 min-h-[48px]" placeholder="Type your request here..." type="text"/>
+<button aria-label="Send message" class="p-3 bg-secondary text-on-secondary rounded-full mr-1 hover:bg-on-secondary-fixed-variant transition-colors cursor-pointer active:scale-90 flex items-center justify-center w-10 h-10 shadow-sm">
+<span class="material-symbols-outlined fill text-sm" data-icon="send">send</span>
+</button>
+<!-- Voice Action FAB (Embedded in input area for context) -->
+<button aria-label="Voice input" class="absolute -top-16 right-0 p-4 bg-primary text-on-primary rounded-full shadow-md hover:bg-primary-container transition-all cursor-pointer active:scale-90 flex items-center justify-center pulse-animation z-10 border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined fill" data-icon="mic">mic</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container-lowest border-t border-outline-variant fixed bottom-0 w-full z-50 rounded-t-xl shadow-sm flex justify-around items-center h-16 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined fill" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-caps text-label-caps mt-1">My Filings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-caps text-label-caps mt-1">Assistant</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-label-caps text-label-caps mt-1">Documents</span>
+</a>
+</nav>
+<style>
+        /* Safe area padding for mobile notch/home bar */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .pb-safe {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</body></html>
